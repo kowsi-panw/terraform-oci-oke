@@ -20,8 +20,10 @@ module "vcn" {
   local_peering_gateways = var.local_peering_gateways
 
   # tags
-  freeform_tags = var.freeform_tags["vcn"]
-  defined_tags  = var.defined_tags["vcn"]
+  freeform_tags = merge(var.freeform_tags["vcn"], {
+    yor_trace = "d19535a8-f72f-45ae-a8dc-5d8d219fec29"
+  })
+  defined_tags = var.defined_tags["vcn"]
 
   # vcn
   vcn_cidrs                    = var.vcn_cidrs
@@ -51,17 +53,17 @@ module "drg" {
     drg_route_table_id : null
     }
   }
-  
+
   # var.drg_id can either contain an existing DRG ID or be null. 
   drg_id = var.drg_id
 
   # rpc parameters
-  remote_peering_connections = { for k, v in var.remote_peering_connections: k => {
-    "rpc_acceptor_id"     = try(v.rpc_acceptor_id,null),
+  remote_peering_connections = { for k, v in var.remote_peering_connections : k => {
+    "rpc_acceptor_id"     = try(v.rpc_acceptor_id, null),
     "rpc_acceptor_region" = try(v.rpc_acceptor_region, null)
-    } 
+    }
   }
-  
+
   count = var.create_drg || var.drg_id != null ? 1 : 0
 }
 
@@ -102,7 +104,9 @@ module "bastion" {
   bastion_notification_topic    = var.bastion_notification_topic
 
   # tags
-  freeform_tags = var.freeform_tags["bastion"]
+  freeform_tags = merge(var.freeform_tags["bastion"], {
+    yor_trace = "b00f55b5-5549-4feb-a000-7d16b58f416d"
+  })
 
   providers = {
     oci.home = oci.home
@@ -154,7 +158,9 @@ module "operator" {
   operator_notification_topic    = var.operator_notification_topic
 
   # tags
-  freeform_tags = var.freeform_tags["operator"]
+  freeform_tags = merge(var.freeform_tags["operator"], {
+    yor_trace = "815bc8d1-6722-4628-8870-07c3aac60bb9"
+  })
 
   providers = {
     oci.home = oci.home

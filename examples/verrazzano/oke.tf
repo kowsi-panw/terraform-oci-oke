@@ -84,6 +84,7 @@ module "oke" {
         role        = "node-pool"
       }
     }
+    yor_trace = "fcde12fe-249c-41f5-aa9f-a04643088f80"
   }
 
   providers = {
